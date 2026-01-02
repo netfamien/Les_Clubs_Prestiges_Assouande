@@ -1,0 +1,75 @@
+/*
+< 350px = Mobile XS
+< 450px = Mobile SM
+< 640px = Mobile MD
+< 768px = Tablet- mode portrait
+< 1024px = Laptop - tablet mode paysage
+< 1280px = Desktop
+*/
+/* Responsive Parametre ++++++++++++++++++++++++++++ */
+
+    @media (min-width: 768px) {
+        .header-content {
+            max-width: 960px;      
+            //height: 80px;
+        }
+        .logo-group {
+            margin-right: 1rem;
+        }
+        .logo-image-container { 
+            width: 450px; 
+            //height: 10rem; 
+        }
+        .nav-desktop {
+            display: flex;
+        }
+        .nav-mobile {
+            display: none;
+        }
+    main {
+        margin-top: 20px; /* Pour compenser la hauteur de l'en-tête fixe */
+    }
+
+
+
+
+    }
+
+
+    /* +++++ GRILLE DES CARTES (Room Grid) --- */
+
+    @media (min-width: 768px) {
+        .room-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    /* +++++ FOOTER */
+    @media (min-width: 768px) {
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .copyright-section {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    }
+
+        /* +++ HEADER et NAV */
+    @media (min-width: 768px) { /* md:flex */
+
+        
+    /* +++++ HERO */
+    @media (min-width: 768px) {
+        .hero-title { font-size: 3rem; /* md:text-5xl */ }
+        .hero-subtitle { font-size: 1rem; /* md:text-base */ }
+    }
+    /* +++++ ROOM */
+    @media (min-width: 768px) {
+        .room-cards-grid {
+            grid-template-columns: repeat(2, 1fr); /* md:grid-cols-2 */
+        }
+    }
+

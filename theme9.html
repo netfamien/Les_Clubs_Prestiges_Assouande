@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Résidences Prestiges</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables CSS pour un thème sombre cohérent */
+        :root {
+            --bg-dark: #0a0a0a;
+            --surface-dark: #1f1f1f;
+            --primary: #eab308; /* Jaune accent */
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --spacing-unit: 1rem; /* 16px */
+        }
+
+        /* Styles généraux */
+        body {
+           // background-color: var(--bg-dark);
+	      background-color:#A55200;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px; // 960px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* Composants de base */
+        .icon {
+            font-family: 'Material Symbols Outlined';
+            font-size: 1.25rem;
+            vertical-align: middle;
+        }
+
+        /* --- EN-TÊTE (Header) --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #2d2d2d;
+background-color: #5C2E00;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .nav-links {
+            display: none;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        /* Bouton principal de l'entête */
+        .btn-book-now {
+            background-color: var(--primary);
+            color: #000;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            height: 36px; /* h-9 */
+            font-size: 0.875rem; /* text-sm */
+            border-radius: 0.5rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s;
+        }
+
+        .btn-book-now:hover {
+            opacity: 0.9;
+        }
+
+        /* --- HÉROS (Hero Section) --- */
+        .hero-section {
+            padding: 2.5rem 0;
+        }
+        
+        .slider-container {
+            position: relative;
+            min-height: 480px;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAyMnDe84viTFZb-VdcEPMmdWr_yG2bSV-I_vwUQgazTYFYtEHlw3pSjUT7RbJi0uIsnuQwAty4lbzdeUZ1VUJ-eGMrKXVVwCxLoD4vNLHsGVlZKGLSI_sJfAJyXpWb6KGJBsnjzNhuYg70z3RlR5jpEVkB1O7xVzcFK-l-1co6dqGDMQqdkP3UGiojWxlR_kWV2gqjBUffqx2ukuxbbQj-IlSYnaH_0d8x4wj_9cmZEMRLBcMZdalM8a2USdUvu27sFS_CBxf9iHs');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .hero-title {
+            font-size: 3rem; /* 48px */
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.125rem; /* 18px */
+            color: var(--text-secondary);
+        }
+
+        /* --- FILTRES ET TRI (Filters & Sort) --- */
+        .filters-sort {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+        
+        .filter-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .filter-btn {
+            background-color: var(--surface-dark);
+            color: var(--text-primary);
+            font-size: 0.875rem; /* text-sm */
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            height: 36px;
+            border-radius: 9999px; /* full rounded */
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .filter-btn:hover {
+            background-color: rgba(234, 179, 8, 0.2); /* primary/20 */
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: #000;
+            font-weight: bold;
+        }
+
+        .sort-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sort-select {
+            appearance: none;
+            background-color: var(--surface-dark);
+            color: var(--text-primary);
+            border: none;
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            height: 36px;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+        
+        .select-wrapper::after {
+            content: 'expand_more';
+            font-family: 'Material Symbols Outlined';
+            position: absolute;
+            top: 50%;
+            right: 0.5rem;
+            transform: translateY(-50%);
+            pointer-events: none;
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1000px; // 960px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* --- GRILLE DES CARTES (Room Grid) --- */
+        .room-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+        }
+
+        @media (min-width: 768px) {
+            .room-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .room-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background-color: var(--surface-dark);
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .card-image {
+            width: 100%;
+            height: auto;
+            min-height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 0.5rem;
+            aspect-ratio: 4/3;
+        }
+
+        .room-name {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .room-type {
+            font-size: 0.875rem; /* text-sm */
+            color: var(--text-secondary);
+            margin-top: 0;
+        }
+
+        .room-description {
+            font-size: 0.875rem; /* text-sm */
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 1rem;
+            border-top: 1px solid transparent; /* Pour l'espace */
+        }
+
+        .price-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .price-text {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.5rem; /* text-2xl */
+        }
+
+        .price-value {
+            font-size: 2.25rem; /* text-4xl */
+        }
+
+        .date-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .date-value {
+            font-size: 1.25rem; /* text-xl */
+        }
+
+        /* Groupe de boutons d'action */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 140px;
+            height: 40px; /* h-10 */
+            padding: 0 1rem;
+            background-color: var(--primary);
+            color: #000;
+            font-size: 1rem; /* text-base */
+            font-weight: bold;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(234, 179, 8, 0.2);
+        }
+
+        /* --- PIED DE PAGE (Footer) --- */
+        .footer {
+            background-color: #1a1a1a;
+            padding: 2rem 0;
+            border-top: 1px solid #2d2d2d;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem; /* text-sm */
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            fill: var(--text-secondary);
+            width: 1.5rem;
+            height: 1.5rem;
+            transition: fill 0.3s;
+        }
+
+        .social-icon:hover {
+            fill: var(--primary);
+        }
+
+        .copyright-section {
+            width: 100%;
+            padding-top: 1.5rem;
+            border-top: 1px solid #2d2d2d;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .copyright-text, .powered-by {
+            color: var(--text-secondary);
+            font-size: 0.875rem; /* text-sm */
+        }
+        
+        .powered-by a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .copyright-section {    
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-group">
+                <svg class="logo-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5Z"></path></svg>
+                <h2 style="font-size: 1.125rem; font-weight: bold; margin: 0;">Les Résidences Prestiges</h2>
+            </div>
+            
+            <div class="header-actions">
+                <nav class="nav-links">
+                    <a class="nav-link" href="#">Accueil</a>
+                    <a class="nav-link" href="#">Restauration</a>
+                    <a class="nav-link" href="#">Spa</a>
+                    <a class="nav-link" href="#">Contact</a>
+                </nav>
+
+                <a href="#" style="position: relative; color: var(--text-primary); padding: 0.5rem; text-decoration: none;">
+                    <span class="icon">shopping_cart</span>
+                    <span style="position: absolute; top: 0; right: 0; display: flex; height: 16px; width: 16px; align-items: center; justify-content: center; border-radius: 9999px; background-color: var(--primary); color: #000; font-size: 0.75rem; font-weight: bold;">2</span>
+                </a>
+                
+                <a class="btn-book-now" href="#">Réserver</a>
+                
+                <button style="background: none; border: none; color: var(--text-primary); padding: 0.5rem; display: none;">
+                    <span class="icon">menu</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="hero-section">
+            <div class="slider-container">
+                <div class="hero-overlay">
+                    <h1 class="hero-title">Bienvenue chez Vous</h1>
+                    <h2 class="hero-subtitle">Contactez-nous au +225 07 08 77 05 92</h2>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="filters-sort">
+                <div class="filter-header">
+                    <span class="icon">filter_list</span>
+                    <span>Filtrer par :</span>
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active">Tout</button>
+                    <button class="filter-btn">Standard</button>
+                    <button class="filter-btn">De Luxe</button>
+                    <button class="filter-btn">Suite</button>
+                </div>
+                <div class="sort-group">
+                    <div class="filter-header">
+                        <span class="icon">swap_vert</span>
+                        <span>Trier par :</span>
+                    </div>
+                    <div class="select-wrapper">
+                        <select class="sort-select">
+                            <option>Prix : Du moins cher au plus cher</option>
+                            <option>Prix : Du plus cher au moins cher</option>
+                            <option>Capacité</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="container">
+            <div class="room-grid">
+                <div class="room-card">
+                    <div class="card-image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFR0tWicsC_N2o4OSSoxqjRTHW40oui4Vx3-UJ8XGRQKwpzrD4vbLIvWniJYAcct_chXsBnfWYUziAIGhITdQrVM-zDWPx3sgn3_cP2nLvcT2WfH043u1umpd27XClw1ivI3su0H9PZp0ASy2fg5dQjlQHjMqZEA0hewW083F1NZS9asf5bAY3QJ1ChAwKmY6CvahPUsohTrDJRBMHR3xDuk1QzQUzk8Z7BgjrDhGEoA7D8zFdCwCw_96zGx-N8PDBYolkK5M29Dk');"></div>
+                    <div>
+                        <h3 class="room-name">Chambre d'Hôtes King</h3>
+                        <p class="room-type">Chambre Standard</p>
+                        <p class="room-description">Balcon Privé, Cheminée, Capacité 2 personnes. Un mélange parfait de confort et de style pour une escapade relaxante.</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="price-group">
+                            <p class="price-text">À partir de <span class="price-value">35 000 FCFA</span></p>
+                            <div class="date-group">
+                                <span class="icon" style="font-size: 1.25rem;">calendar_month</span>
+                                <p style="margin: 0;">Prochaine date disponible : <span class="date-value">28 Juillet</span></p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <a class="btn" href="#">Réserver Via
+                                <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"></path></svg>
+                            </a>
+                            <a class="btn" href="#">Ajouter au Panier <span class="icon">shopping_cart</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="card-image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjgvxui4OjO6ywiHgGPWx82nkw_RMmXaWa2wdBAYvsA_WuYtRbOmjDzjYw3hGvowA9etf8G66eAskqOHfbnmVNP66PsbeVArCM4t39PzajdYUC0kv1uWe43yma4g0xGyPfaB28d8_4ceMpZ1CYQ0hCpMwHdo8sWVDIq72yc7-wJj7pB8E0vxotcGW_09L-wXo8ApIQwCO6I8mjQs0l7cZ-yAXigKizSK0Y-CvgZyhI6xhfZOnFVVno-Rr4Wfpi__ez_d9BoqU4ZRw');"></div>
+                    <div>
+                        <h3 class="room-name">Reine de Luxe avec Vue sur l'Océan</h3>
+                        <p class="room-type">Chambre De Luxe</p>
+                        <p class="room-description">Vues Panoramiques sur l'Océan, Baignoire, Capacité 2 personnes. Réveillez-vous au son des vagues dans cette magnifique chambre.</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="price-group">
+                            <p class="price-text">À partir de <span class="price-value">45 000 FCFA</span></p>
+                            <div class="date-group">
+                                <span class="icon" style="font-size: 1.25rem;">calendar_month</span>
+                                <p style="margin: 0;">Prochaine date disponible : <span class="date-value">5 Août</span></p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <a class="btn" href="#">Réserver Via
+                                <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"></path></svg>
+                            </a>
+                            <a class="btn" href="#">Ajouter au Panier <span class="icon">shopping_cart</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="card-image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgT0qXMl9KypyIu4VtAPz9cNdTK_boozXVHsCQosYKZ63vG8qvsZJbMMHcQrdwyhILaUKdigT39Q5gXeo0vcOicWvJ8BuUdIltIUqvEGbzSILlF-aHCnJhUqombD033f2-aHv5W4ZyR-TyNxmyu6c6QI23_SxkVHUVwRhWop4OZd8rDX2Q2k4RdgdJOSakEWzchgmzUbI0EcCpGi6baNTVAa0iwQeXVMukZqNiPq0IwrXM_6l-_hnEDiQIQJlHVBeXuZoyCRBl5hs');"></div>
+                    <div>
+                        <h3 class="room-name">Grande Suite Premier</h3>
+                        <p class="room-type">Suite de Luxe</p>
+                        <p class="room-description">Salon Séparé, Cheminée, Capacité 4 personnes. Faites l'expérience du luxe et de l'espace ultime.</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="price-group">
+                            <p class="price-text">À partir de <span class="price-value">60 000 FCFA</span></p>
+                            <div class="date-group">
+                                <span class="icon" style="font-size: 1.25rem;">calendar_month</span>
+                                <p style="margin: 0;">Prochaine date disponible : <span class="date-value">4 Août</span></p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <a class="btn" href="#">Réserver Via
+                                <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"></path></svg>
+                            </a>
+                            <a class="btn" href="#">Ajouter au Panier <span class="icon">shopping_cart</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="card-image" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgT0qXMl9KypyIu4VtAPz9cNdTK_boozXVHsCQosYKZ63vG8qvsZJbMMHcQrdwyhILaUKdigT39Q5gXeo0vcOicWvJ8BuUdIltIUqvEGbzSILlF-aHCnJhUqombD033f2-aHv5W4ZyR-TyNxmyu6c6QI23_SxkVHUVwRhWop4OZd8rDX2Q2k4RdgdJOSakEWzchgmzUbI0EcCpGi6baNTVAa0iwQeXVMukZqNiPq0IwrXM_6l-_hnEDiQIQJlHVBeXuZoyCRBl5hs');"></div>
+                    <div>
+                        <h3 class="room-name">Grande Suite Premier</h3>
+                        <p class="room-type">Suite de Luxe</p>
+                        <p class="room-description">Salon Séparé, Cheminée, Capacité 4 personnes. Faites l'expérience du luxe et de l'espace ultime.</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="price-group">
+                            <p class="price-text">À partir de <span class="price-value">45 000 FCFA</span></p>
+                            <div class="date-group">
+                                <span class="icon" style="font-size: 1.25rem;">calendar_month</span>
+                                <p style="margin: 0;">Prochaine date disponible : <span class="date-value">3 Août</span></p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <a class="btn" href="#">Réserver Via
+                                <svg style="width: 24px; height: 24px;" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"></path></svg>
+                            </a>
+                            <a class="btn" href="#">Ajouter au Panier <span class="icon">shopping_cart</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container footer-content">
+                <div class="logo-group">
+                    <svg class="logo-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5Z"></path></svg>
+                    <h2 style="font-size: 1.125rem; font-weight: bold; margin: 0;">Les Résidences Prestiges</h2>
+                </div>
+                
+                <nav class="footer-nav">
+                    <a class="footer-link" href="#">À Propos</a>
+                    <a class="footer-link" href="#">Contact</a>
+                    <a class="footer-link" href="#">Carrières</a>
+                    <a class="footer-link" href="#">Politique de Confidentialité</a>
+                </nav>
+
+                <div class="social-icons">
+                    <a href="#"><svg class="social-icon" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12Z" fill-rule="evenodd"></path></svg></a>
+                    <a href="#"><svg class="social-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M12.315 2c2.43 0 2.784.01 3.808.06 1.03.05 1.74.217 2.41.465a4.902 4.902 0 0 1 1.77 1.153 4.902 4.902 0 0 1 1.154 1.77c.248.67.417 1.38.465 2.41.048 1.024.06 1.379.06 3.808s-.01 2.784-.06 3.808c-.05 1.03-.217 1.74-.465 2.41a4.902 4.902 0 0 1-1.153 1.77c-.67.435-1.38.604-2.41.655-1.024.048-1.379.06-3.808.06s-2.784-.01-3.808-.06c-1.03-.05-1.74-.217-2.41-.465a4.902 4.902 0 0 1-1.77-1.153 4.902 4.902 0 0 1-1.153-1.77c-.248-.67-.417-1.38-.465-2.41-.048-1.024-.06-1.379-.06-3.808s.01-2.784.06-3.808c.05-1.03.217-1.74.465-2.41a4.902 4.902 0 0 1 1.153-1.77A4.902 4.902 0 0 1 6.08 2.525c.67-.248 1.38-.417 2.41-.465C9.53 2.013 9.884 2 12.315 2Z"></path><path d="M16.92 8.76a2.65 2.65 0 0 0-1.879-.77.34.34 0 0 0-.25.1.31.31 0 0 0-.1.25v.065a.33.33 0 0 0 .215.31.32.32 0 0 0 .195.07c.56 0 1.09.215 1.49.59.08.09.17.1.28.02.08-.05.1-.14.1-.24v-.275Z"></path><path d="M11.96 15.39c-1.8 0-3.26-1.46-3.26-3.26S10.16 8.87 11.96 8.87c1.8 0 3.26 1.46 3.26 3.26s-1.46 3.26-3.26 3.26Zm0-5.18c-1.06 0-1.92.86-1.92 1.92s.86 1.92 1.92 1.92 1.92-.86 1.92-1.92-.86-1.92-1.92-1.92Z"></path><path d="M17.44 9.17c-.43.08-1.16-.01-1.85-.35-.7-.34-1.3-.96-1.58-1.7a2.9 2.9 0 0 0-.1-.13c.09-.07.2-.14.3-.2.08-.05.16-.1.25-.13.34-.14.73-.2 1.1-.2.27 0 .54.02.79.06.4.07.79.2 1.1.42.3.2.55.45.75.75.2.3.36.63.48.98.08.24.13.48.16.74-.01.32-.12.63-.33.84Z"></path><path d="M12.04 8.215a.32.32 0 0 0-.2.06c-.05.05-.1.1-.14.15-.07.07-.13.15-.19.23-.05.08-.1.17-.14.26-.04.09-.08.19-.11.29-.02.1-.03.2-.03.3v.01c0 .28.1.5.3.69.2.2.45.3.71.3h.01c.27 0 .52-.1.72-.3.2-.2.3-.41.3-.69v-.01c0-.1-.01-.21-.03-.31-.02-.1-.06-.2-.1-.3-.04-.1-.08-.2-.12-.3-.06-.09-.12-.17-.18-.25-.05-.06-.11-.11-.16-.15-.04-.04-.09-.08-.14-.11-.06-.03-.12-.06-.18-.08-.08-.02-.16-.03-.25-.03Z"></path></svg></a>
+                    <a href="#"><svg class="social-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M19.63 2.47c-.93.41-1.9.72-2.9.92a3.46 3.46 0 0 0-5.74-2.02c-.37.55-.58 1.19-.58 1.87V2.5c0 .32-.2.6-.5.7s-.74.08-1.15.22c-1.8.63-3.48 1.8-4.8 3.4C2.5 7.9 2 9.5 2 11.2c0 1.2.23 2.4.67 3.47.45 1.1 1.07 2.1 1.9 2.97.83.87 1.77 1.54 2.8 2.03.95.45 1.96.7 3.03.7h.03c.8 0 1.6-.14 2.37-.4.76-.26 1.45-.63 2.08-1.12.64-.48 1.2-1.07 1.66-1.74.46-.66.83-1.39 1.1-2.17.2-.56.33-1.15.36-1.75a.55.55 0 0 0-.48-.56.55.55 0 0 0-.57.48c-.03.62-.17 1.2-.4 1.76-.23.55-.55 1.07-.94 1.52a4.4 4.4 0 0 1-1.42 1.34 5.3 5.3 0 0 1-1.78.68c-.6.13-1.22.18-1.85.18a5.57 5.57 0 0 1-4.22-1.93 5.92 5.92 0 0 1-1.68-4.3c0-1.2.3-2.3.9-3.3a8.9 8.9 0 0 1 2.5-2.6c1.1-.76 2.3-1.3 3.6-1.6c.4-.1.82-.18 1.24-.22a.55.55 0 0 0 .58-.45.55.55 0 0 0-.44-.58c-1.03.11-2.04.36-2.97.74a.55.55 0 0 0-.4.57c0 .12.07.24.16.3.83.6 1.65 1.26 2.4 2.02.7.7 1.2 1.5 1.53 2.43.3.8.44 1.63.4 2.46-.03.82-.17 1.63-.4 2.4-.23.77-.57 1.48-1.02 2.12-.44.64-.97 1.18-1.57 1.6a5.05 5.05 0 0 1-3.6 1.4c-1.1 0-2.2-.3-3.14-.87-.85-.5-1.55-1.18-2.1-1.97-.47-.68-.83-1.42-1.07-2.22-.24-.8-.36-1.62-.36-2.45 0-1.7.53-3.3 1.56-4.66 1.02-1.37 2.46-2.3 4.1-2.73 1.63-.43 3.32-.42 4.9.03a11.9 11.9 0 0 1 3.52 1.6c.1.06.2.1.3.1.2 0 .4-.1.5-.3.12-.2.13-.5.03-.7-.37-.73-.83-1.39-1.4-1.93-1.5-1.37-3.23-2.3-5.2-2.7a.55.55 0 0 0-.58.46c-.03.11 0 .22.1.3l.06.02Z"></path><path d="M18.8 3.58c-.1 0-.2 0-.28.02-.38.07-.67.33-.8.67-.1.25-.04.53.16.73.2.2.46.3.74.3.3 0 .58-.1.8-.3.33-.3.4-.78.2-1.14-.13-.25-.37-.4-.64-.42-.04 0-.08 0-.1.01Z"></path></svg></a>
+                </div>
+
+                <div class="copyright-section">
+                    <p class="copyright-text">© 2024 Logo de l'Hôtel. Tous droits réservés.</p>
+                    <p class="powered-by">
+                        <span style="color: var(--primary); font-weight: 500;">Propulsé par</span>
+                        <a href="#">Code Personnalisé</a>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
